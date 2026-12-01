@@ -63,6 +63,9 @@ class WorkflowTests(APITestCase):
 
     def test_invitation_needs_four_to_eight_dates(self):
         self.released_signup()
+        Cycle.objects.filter(pk=self.cycle.pk).update(
+            observation_deadline=timezone.localdate() + timedelta(days=30)
+        )
         self.as_user(self.professor_a)
 
         too_few = self.client.post("/api/invitations/send/",
